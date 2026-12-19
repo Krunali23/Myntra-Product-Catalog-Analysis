@@ -13,7 +13,14 @@ The cleaned dataset prepared in Part 1 (EDA) is used to train, evaluate, compare
 |------|-------|-------|
 | Part 1 | Exploratory Data Analysis | Python, Pandas, Matplotlib, Seaborn |
 | Part 2 | SQL Analysis | MySQL |
-| **Part 3** | **MRP Prediction (this project)** | **Python, scikit-learn, XGBoost** |
+| **Part 3** | **MRP Prediction (this project)** | **Python, scikit-learn, Streamlit** |
+
+---
+
+## 🌐 Live Demo
+🔗 **Try the app:** [Myntra MRP Predictor](https://myntra-appuct-catalog-analysis-9momic57qdghlagw7vnsur.streamlit.app/)
+
+Select the brand, gender, category and sub-category, enter the rating and rating count, and the app returns an estimated MRP using the tuned SVR model.
 
 ---
 
@@ -29,7 +36,7 @@ The cleaned dataset prepared in Part 1 (EDA) is used to train, evaluate, compare
 * Optimize models using GridSearchCV.
 * Check the models for overfitting.
 * Compare actual and predicted MRP values.
-* Select the final model and save it for future deployment.
+* Select the final model and deploy it as a Streamlit web app.
 
 ---
 
@@ -251,11 +258,42 @@ The final tuned SVR model and its supporting objects were saved using Joblib.
 | `myntra_model.pkl` | The trained and tuned SVR model. |
 | `myntra_scaler.pkl` | The StandardScaler fitted on the training data. |
 | `myntra_columns.pkl` | The 46 feature names in the order used for training. |
-| `myntra_options.pkl` | Dropdown options and rating limits for an app form. |
+| `myntra_options.pkl` | Dropdown options and rating limits for the app form. |
 
-These files can be reused in a Streamlit application for predicting the MRP of a product.
+These files are loaded by the Streamlit app to predict the MRP of a product.
 
 > The same scaler and column order used in training must be used for every new prediction.
+
+---
+
+## 🖥️ Streamlit App (Deployment)
+The saved model is deployed as a web app using **Streamlit Community Cloud**.
+
+🔗 **Live app:** [https://myntra-appuct-catalog-analysis-9momic57qdghlagw7vnsur.streamlit.app/](https://myntra-appuct-catalog-analysis-9momic57qdghlagw7vnsur.streamlit.app/)
+
+### What the App Does
+* Takes six inputs: Brand, Gender, Category, Sub-category, Rating and Rating count.
+* Applies the same encoding and scaling used during training.
+* Returns the estimated MRP in ₹ using the tuned SVR model.
+* Shows the model's test R² (0.958) and MAE (₹309) for reference.
+
+### App Files (`app/` folder)
+| File | Description |
+|------|-------------|
+| `app.py` | The Streamlit application. |
+| `requirements.txt` | Libraries needed to run the app. |
+| `myntra_model.pkl`, `myntra_scaler.pkl`, `myntra_columns.pkl`, `myntra_options.pkl` | Saved model files. |
+
+### Run the App Locally
+```bash
+cd ML-Part-3/app
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+> The model was saved with scikit-learn 1.5.x, so `requirements.txt` keeps scikit-learn below version 1.6. Python 3.12 is recommended.
+
+> The app gives an approximate MRP, not a guaranteed price.
 
 ---
 
@@ -287,6 +325,7 @@ These files can be reused in a Streamlit application for predicting the MRP of a
 | Model Optimization | GridSearchCV |
 | Model Evaluation | R² Score, MAE |
 | Model Saving | Joblib |
+| Web App and Deployment | Streamlit, Streamlit Community Cloud |
 
 ---
 
@@ -294,17 +333,17 @@ These files can be reused in a Streamlit application for predicting the MRP of a
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
+git clone https://github.com/Krunali23/Myntra-Product-Catalog-Analysis.git
 ```
 
 ### Step 2: Navigate to the ML Folder
 ```bash
-cd <your-repo-name>/Part-3-ML
+cd Myntra-Product-Catalog-Analysis/ML-Part-3
 ```
 
 ### Step 3: Install Dependencies
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn xgboost joblib jupyter
+pip install pandas numpy matplotlib seaborn scikit-learn xgboost joblib jupyter streamlit
 ```
 
 ### Step 4: Open Jupyter Notebook
@@ -315,7 +354,7 @@ jupyter notebook
 ### Step 5: Run the Notebook
 Open `Myntra_MRP_Prediction_ML.ipynb`.
 
-Make sure `Myntra_Cleaned_Uncapped_Dataset.csv` is available at the file path specified in the notebook.
+Make sure the dataset file is available at the file path specified in the notebook.
 
 Run the notebook cells sequentially to reproduce the complete Machine Learning workflow.
 
@@ -323,12 +362,14 @@ Run the notebook cells sequentially to reproduce the complete Machine Learning w
 
 ## 📁 Project Structure
 ```
-Part-3-ML/
+ML-Part-3/
 │
 ├── README.md
 ├── Myntra_MRP_Prediction_ML.ipynb
 ├── Myntra_MRP_ML_Presentation.pptx
 └── app/
+    ├── app.py
+    ├── requirements.txt
     ├── myntra_model.pkl
     ├── myntra_scaler.pkl
     ├── myntra_columns.pkl
@@ -338,7 +379,7 @@ Part-3-ML/
 ---
 
 ## 🔮 Future Enhancements
-* Build and deploy a Streamlit app for MRP prediction using the saved model files.
+* Show an estimated price range along with the predicted MRP.
 * Add more product details (fabric, style, season) to improve predictions.
 * Use cross-validation for the final model comparison.
 * Explore advanced feature engineering techniques.
@@ -349,7 +390,7 @@ Part-3-ML/
 ## 👩‍💻 Author
 **Krunali Pujari**
 
-* GitHub: [add your link](https://github.com/Krunali23/)
-* LinkedIn: [add your link](https://www.linkedin.com/in/krunali-pujari-ab6355343/)
+* GitHub: [Krunali23](https://github.com/Krunali23/)
+* LinkedIn: [Krunali Pujari](https://www.linkedin.com/in/krunali-pujari-ab6355343/)
 
 ⭐ If you find this project useful, feel free to explore the repository and share your feedback.
